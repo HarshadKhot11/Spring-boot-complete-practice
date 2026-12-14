@@ -16,6 +16,6 @@
     <property name="hibernate.show_sql">true</property>
 
     <!-- the entity classes -->
-    <mapping class="com.example.entity.Teacher"/>
+    <mapping class="com.example.Entity.Student"/>
   </session-factory>
 </hibernate-configuration>
