@@ -62,4 +62,22 @@ public class App {
 
         return "Student updated successfully...";
     }
+
+
+    public static String deleteStudentInfo(Long id)
+    {
+        try(Session session = HibernateUtil.getSessionFactory().openSession())
+        {
+            Transaction tx = session.beginTransaction();
+            Student student4 = session.get(Student.class,id);
+
+            if(student4 == null)
+            {
+                return "student not found";
+            }
+            session.remove(student4);
+            tx.commit();
+        }
+        return "Student deleted successfully";
+    }
 }

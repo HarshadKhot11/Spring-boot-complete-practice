@@ -33,5 +33,10 @@ public class StudentController {
         return App.putStudentInfo(id);
     }
 
-
+     @DeleteMapping("/student/delete/{id}")
+    public String deleteStudent(@PathVariable Long id)
+    {
+        System.out.println("test 7 --------------delete student");
+        return App.deleteStudentInfo(id);
+    }
 }
