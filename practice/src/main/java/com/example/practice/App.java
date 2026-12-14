@@ -42,4 +42,24 @@ public class App {
 
         }
     }
+
+    public static String putStudentInfo(Long id)
+    {
+        try(Session session = HibernateUtil.getSessionFactory().openSession())
+        {
+            Transaction tx = session.beginTransaction();
+            Student stud = session.get(Student.class,id);
+            
+            if(stud == null)
+            {
+                return "Student not found";
+            }
+            stud.setName("Vishal");
+
+            tx.commit();
+        }
+
+
+        return "Student updated successfully...";
+    }
 }

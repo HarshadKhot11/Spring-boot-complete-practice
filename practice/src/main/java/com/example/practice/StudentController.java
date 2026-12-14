@@ -2,13 +2,8 @@ package com.example.practice;
 import java.util.Map;
 import java.util.List;
 import com.example.Entity.*;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.CrossOrigin;
 
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 
 
 @RestController 
@@ -31,5 +26,12 @@ public class StudentController {
         return App.getStudentInfo();
     }
 
-    @PutMapping("/student/update")
+     @PutMapping("/student/update/{id}")
+    public String putStudent(@PathVariable Long id)
+    {
+        System.out.println("test 6 ------------------update practice");
+        return App.putStudentInfo(id);
+    }
+
+
 }
