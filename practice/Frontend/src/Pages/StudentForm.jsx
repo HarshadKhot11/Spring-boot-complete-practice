@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState,useEffect } from 'react';
 import Button from 'react-bootstrap/Button';
 import Col from 'react-bootstrap/Col';
 import Form from 'react-bootstrap/Form';
@@ -38,10 +38,7 @@ export function StudentForm()
         //         marks:marks
         //     }
         // ]);
-
-        let tabledata = await axios.get("http://localhost:8080/student");
-        
-        setAllStudent(tabledata.data);
+          await getStudent();
 
          setName("");
          setMarks("");
@@ -53,7 +50,25 @@ export function StudentForm()
         }
        
     }
+
+    async function getStudent()
+    {
+      try{
+      let studentInfo = await axios.get("http://localhost:8080/student");
+      setAllStudent(studentInfo.data);
+      }
+      catch(error)
+      {
+        toast.error("Data not fetched");
+      }
+
+    }
     
+    useEffect(()=>
+    {
+      getStudent();
+    },[]);
+
   return (
     <>
     <Form onSubmit={Fill} style={{marginLeft:"20px"}}>
