@@ -26,7 +26,7 @@ public class App {
 
         }
 
-        return "Complete";
+        return "data added successfully";
     }
 
 
