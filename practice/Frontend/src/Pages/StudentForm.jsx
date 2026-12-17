@@ -44,11 +44,14 @@ export function StudentForm()
          setMarks("");
          setEmail("");
         }
-        catch(error)
-        {
-            toast.error(error);
-        }
-       
+        catch(error) {
+  
+          toast.error(
+              typeof error.response?.data === "string"
+                  ? error.response.data
+                  : error.response?.data?.message || error.message
+          );
+        }       
     }
 
     async function getStudent()
@@ -59,7 +62,11 @@ export function StudentForm()
       }
       catch(error)
       {
-        toast.error("Data not fetched");
+        toast.error(
+          typeof error.studentInfo?.data === "string"
+          ? error.studentInfo.data
+          :error.studentInfo?.data?.message || error.message
+        );
       }
 
     }

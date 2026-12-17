@@ -1,78 +1,10 @@
 package com.example.Entity;
-
-// import jakarta.persistence.*;
-
-// @Entity 
-// @Table(name = "student")
-// public class Student {
-    
-//     @Id 
-//     @GeneratedValue(strategy = GenerationType.IDENTITY)
-//     @Column(name = "id")
-//     private long id;
-
-//     @Column(nullable = false, length=60)
-//     private String name;
-
-//     @Column(nullable = false, length=100, unique = true)
-//     private String email;
-
-//     private Integer marks;
-
-//     protected Student(){};
-
-//     public Student(String name, String email,Integer marks)
-//     {
-//         this.name = name;
-//         this.email = email;
-//         this.marks = marks;
-//     }
-
-//     public long getId()
-//     {
-//         return id;
-//     }
-//     // public void setId(long id)
-//     // {
-//     //     this.id = id;
-//     // }
-
-//     public String getName()
-//     {
-//         return name;
-//     }
-//     public void setName(String name)
-//     {
-//         this.name = name;
-//     }
-
-//     public String getEmail()
-//     {
-//         return email;
-//     }
-//     public void setEmail(String email)
-//     {
-//         this.email= email;
-//     }
-
-//     public Integer getMarks()
-//     {
-//         return marks;
-//     }
-//     public void setMarks(Integer marks)
-//     {
-//         this.marks = marks;
-//     }
-
-//     @Override
-//     public String toString()
-//     {
-//         return "Student{ Id :"+id+ " Name :"+name+ " Email :"+email+ " Marks :"+marks+ "}";
-//     }
-// }
-
 import jakarta.persistence.*;
-
+//import org.springframework.web.bind.annotation.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Email;
 
 @Entity
 @Table(name = "student") 
@@ -84,12 +16,16 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)   // MySQL AUTO_INCREMENT
     private Long id;
 
+    @NotBlank(message = "Name is required")
+    @Size(min=2, max=40, message = "Name must be 2 to 40 character")
     @Column(nullable = false, length = 60)
     private String name;
 
+    @Email(message = "email is not sutaible")
     @Column(nullable = false, unique = true, length = 100)
     private String email;
 
+    @Min(value = 35, message = "This form is only for passed students")
     private Integer marks;                // no annotation: column "marks" is created anyway
 
     protected Student() { }               // required by Hibernate

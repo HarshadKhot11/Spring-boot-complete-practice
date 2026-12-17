@@ -2,6 +2,7 @@ package com.example.practice;
 import java.util.Map;
 import java.util.List;
 import com.example.Entity.*;
+import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.*;
 
@@ -11,9 +12,9 @@ import org.springframework.web.bind.annotation.*;
 public class StudentController {
     
     @PostMapping("/student/new")
-    public String postNewStudent(@RequestBody Map<String,Object> payload){
+    public String postNewStudent(@Valid @RequestBody Student student){
         System.out.println("Test 1 Recived----------------------------------");
-        String status = App.saveStudent(payload);
+        String status = App.saveStudent(student);
         System.out.println("Test 5 Recived----------------------------------");
         return status;
         

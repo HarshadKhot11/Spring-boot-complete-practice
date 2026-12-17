@@ -8,19 +8,21 @@ import org.hibernate.Session;
 import org.hibernate.Transaction;
 
 public class App {
-    public static String saveStudent(Map <String , Object> payload)
+    public static String saveStudent(Student student)
     {
         try(Session session = HibernateUtil.getSessionFactory().openSession())
         {
             Transaction tx = session.beginTransaction();
             
-            String name = (String) payload.get("name");
-            String email = (String) payload.get("email");
-            Integer marks = (Integer) payload.get("marks");
-            System.out.println("Test 2 Recived----------------------------------"+name+email+marks);
-            Student s1 = new Student(name,email,marks);
-            System.out.println("Test 3 Recived----------------------------------"+s1);
-            session.persist(s1);
+            // String name = (String) payload.get("name");
+            // String email = (String) payload.get("email");
+            // Integer marks = (Integer) payload.get("marks");
+            // System.out.println("Test 2 Recived----------------------------------"+name+email+marks);
+            // Student s1 = new Student(name,email,marks);
+            // System.out.println("Test 3 Recived----------------------------------"+s1);
+            // session.persist(s1);
+
+            session.persist(student);
 
             tx.commit();
 
